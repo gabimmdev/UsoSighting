@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: ufo_postgres
+    environment:
+      - 'POSTGRES_DB=ufo_db'
+      - 'POSTGRES_PASSWORD=ufo'
+      - 'POSTGRES_USER=ufo'
+    ports:
+      - '5432:5432'
+    volumes:
+    - ufo_pg_data:/var/lib/postgresql/data
+    healthcheck: 
+      test: ["CMD-SHELL", "pg_isready -U ufo -d ufo_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+    ufo_pg_data:  

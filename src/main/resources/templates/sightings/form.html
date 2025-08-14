@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br"
+      th:replace="fragments/layout :: layout (~{::head}, ~{::body})">
+<head>
+  <title th:fragment="pageTitle">Novo Sighting</title>
+</head>
+<body th:fragment="content">
+  <h2>Novo sighting</h2>
+  <form action="/sightings" method="post" th:object="${form}">
+    <div class="field">
+      <label>Local</label>
+      <input type="text" th:field="*{location}" placeholder="Cidade/Estado ou coordenadas"/>
+      <div class="error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></div>
+    </div>
+
+    <div class="field">
+      <label>Data e Hora</label>
+      <input type="datetime-local" th:field="*{sightedAt}"/>
+      <div class="error" th:if="${#fields.hasErrors('sightedAt')}" th:errors="*{sightedAt}"></div>
+    </div>
+
+    <div class="field">
+      <label>Cor</label>
+      <input type="text" th:field="*{color}" placeholder="Ex: Green, Red, Blue"/>
+      <div class="error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}"></div>
+    </div>
+
+    <div class="field">
+      <label>Forma</label>
+      <select th:field="*{shape}">
+        <option th:each="sh : ${shapes}" th:value="${sh}" th:text="${sh}"></option>
+      </select>
+      <div class="error" th:if="${#fields.hasErrors('shape')}" th:errors="*{shape}"></div>
+    </div>
+
+    <div class="field">
+      <label>Quantidade de objetos</label>
+      <input type="number" min="1" th:field="*{quantity}"/>
+      <div class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Salvar</button>
+    <a class="btn" href="/sightings">Cancelar</a>
+  </form>
+</body>
+</html>

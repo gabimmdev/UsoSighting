@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:fragment="pageTitle">UFO Sightings - Lista</title>
+</head>
+<body th:fragment="content">
+    <div>
+        <a class="btn btn-primary" href="/sightings/new"> + Novo sighting</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Local</th>
+                    <th>Data/Hora</th>
+                    <th>Cor</th>
+                    <th>Forma</th>
+                    <th>Qtde</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td th:text="${s.id}">1</td>
+                    <td th:text="${s.location}">São Paulo - SP</td>
+                    <td th:text="${#temporals.format(s.sightedAt, 'dd/MM/yyyy HH:mm')}">01/01/2025 22:35</td>
+                    <td th:text="${s.color}">Green</td>
+                    <td th:text="${s.shape}">DISC</td>
+                    <td th:text="${s.quantity}">3</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(sightings)}">
+                <td colspan="6">Nenhum registro até o momento.</td>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
